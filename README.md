@@ -69,10 +69,10 @@ SOC-Monitoring-Dashboard/
    ```powershell
    python backend\app.py
    ```
-   The server will listen on **http://0.0.0.0:5000**.
+   The server will listen on **http://0.0.0.0:5001**.
 8. **Open the dashboard** in a browser:
    ```powershell
-   start http://localhost:5000
+   start http://localhost:5001
    ```
    You should see the dark SOC UI.
 
@@ -88,10 +88,10 @@ All buttons are fully wired to the Flask back‑end; no placeholder pages remain
 You can verify the API endpoints with `curl` (or PowerShell `Invoke-RestMethod`). Example:
 ```powershell
 # List alerts
-Invoke-RestMethod http://localhost:5000/api/alerts
+Invoke-RestMethod http://localhost:5001/api/alerts
 
 # Generate a brute‑force alert
-Invoke-RestMethod -Method Post -Uri http://localhost:5000/api/simulation/generate -Body '{"scenario":"brute_force","count":1}' -ContentType 'application/json'
+Invoke-RestMethod -Method Post -Uri http://localhost:5001/api/simulation/generate -Body '{"scenario":"brute_force","count":1}' -ContentType 'application/json'
 ```
 The UI automatically refreshes after actions.
 
